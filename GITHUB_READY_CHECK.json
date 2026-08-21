@@ -1,0 +1,17 @@
+{
+  "project": "Knot Satoshi",
+  "core_version": "2.1.0",
+  "packaging_profile": "github-first-jupiter-prelaunch",
+  "status": "READY_FOR_GITHUB_PUBLICATION",
+  "local_checks": {
+    "unit_tests": "PASS",
+    "tests_passed": 13,
+    "secret_pattern_audit": "PASS",
+    "genesis_reproduction": "PASS",
+    "shell_syntax_tests": "PASS"
+  },
+  "connected_compile_e2e": "PENDING_GITHUB_ACTIONS",
+  "jupiter_launch": "PAUSED",
+  "private_keys_embedded": false,
+  "mainnet_ready": false
+}

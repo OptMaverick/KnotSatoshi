@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+.knot-lab/
+.env
+*.wallet
+*.dat
+.DS_Store
+*.pem
+*.key
+*.p12
+*.pfx
+*.seed
+*.mnemonic
+wallets/
+jupiter/private/

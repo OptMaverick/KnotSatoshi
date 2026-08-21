@@ -17,7 +17,7 @@ The bootstrap fails closed if the pinned tag/commit or expected source layout do
 - Genesis message: `Knot Satoshi genesis: not your key, not your knot.`
 - P2P magic: `97 ff d3 d1` (first four bytes of SHA256(`Knot Satoshi regtest v5`))
 - Node 1 P2P/RPC: `49444` / `49443`
-- Node 2 P2P/RPC: `49445` / `49446`
+- Node 2 P2P/RPC: `49544` / `49543`
 - Bech32 HRP: `rknot`
 - Distinct Base58 and extended-key version bytes
 - Bitcoin-regtest AssumeUTXO commitments removed because they are invalid after changing genesis

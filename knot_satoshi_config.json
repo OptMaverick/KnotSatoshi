@@ -1,0 +1,58 @@
+{
+  "project": {
+    "name": "Knot Satoshi",
+    "slug": "knot-satoshi",
+    "ticker": "KNOT",
+    "daemon_alias": "knotsatoshid",
+    "cli_alias": "knotsatoshi-cli",
+    "version": "2.1.0",
+    "client_name": "Knot Satoshi Core"
+  },
+  "upstream": {
+    "source": "https://github.com/bitcoin/bitcoin.git",
+    "tag": "v30.3",
+    "expected_commit_prefix": "49faec4"
+  },
+  "network": {
+    "mode": "regtest-first",
+    "regtest_p2p_port": 49444,
+    "regtest_rpc_port": 49443,
+    "message_start_regtest_hex": "97 ff d3 d1",
+    "bech32_hrp_regtest": "rknot",
+    "pubkey_address_regtest": 75,
+    "script_address_regtest": 25,
+    "secret_key_regtest": 203,
+    "message_start_derivation": "first 4 bytes of SHA256(\"Knot Satoshi regtest v5\")",
+    "ext_public_key_regtest": [
+      3,
+      147,
+      225,
+      196
+    ],
+    "ext_secret_key_regtest": [
+      3,
+      147,
+      173,
+      228
+    ],
+    "subsidy_halving_interval": 150,
+    "pow_target_spacing_seconds": 600,
+    "pow_no_retargeting": true
+  },
+  "genesis": {
+    "timestamp_message": "Knot Satoshi genesis: not your key, not your knot.",
+    "n_time": 1787268600,
+    "n_bits": "207fffff",
+    "n_nonce_start": 0,
+    "n_version": 1,
+    "reward_sats": 5000000000,
+    "output_pubkey_hex": "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f"
+  },
+  "lab": {
+    "node1_p2p_port": 49444,
+    "node1_rpc_port": 49443,
+    "node2_p2p_port": 49544,
+    "node2_rpc_port": 49543,
+    "wallet_name": "knot-treasury-lab"
+  }
+}
