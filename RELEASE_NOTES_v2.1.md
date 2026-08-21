@@ -34,7 +34,13 @@
 - Added full GitHub Actions integration build/E2E workflow.
 - Added repository secret audit.
 - Local bootstrap test count increased to 13.
+- GitHub bootstrap CI passed on workflow run `32525218175`.
+- GitHub full lab integration passed on workflow run `32525218196`, including a real pinned Bitcoin Core `v30.3` clone, node/CLI compile and two-node wallet/mining/transfer/restart proof.
 
 ## Status
 
-Local Python/static validation passes. A real v30.3 clone/compile cannot be executed in this container because outbound GitHub DNS is unavailable; the GitHub integration workflow performs that remaining executable gate when run in a connected repository.
+The executable v2.1 GitHub publication gate is complete. The validated PR head was `afcfc623a2c93d1c973cf1876c3086fc3d0d11fe`, later squash-merged to `main` as `d191c46651ec47c27826f4eb3312b5e68c14d068`.
+
+v2.1 remains a private-chain validation package, not a public mainnet release. Full upstream test-suite triage, expanded Knot functional coverage, dedicated public-network consensus design, reproducible signed releases and independent external review remain future gates.
+
+See [`docs/VALIDATION.md`](docs/VALIDATION.md) for the recorded workflow evidence.
