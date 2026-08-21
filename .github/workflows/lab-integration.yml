@@ -32,4 +32,19 @@ jobs:
           JOBS: '2'
         run: ./scripts/build_linux.sh build/knot-satoshi-core
       - name: Two-node wallet/mining/transfer/restart proof
-        run: ./scripts/lab_e2e.sh build/knot-satoshi-core
+        shell: bash
+        run: |
+          set +e
+          ./scripts/lab_e2e.sh build/knot-satoshi-core
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            echo "===== Knot lab diagnostics ====="
+            for log in .knot-lab/node1/regtest/debug.log .knot-lab/node2/regtest/debug.log .knot-lab/node1/debug.log .knot-lab/node2/debug.log; do
+              if [ -f "$log" ]; then
+                echo "----- $log -----"
+                tail -n 250 "$log"
+              fi
+            done
+            echo "===== End diagnostics ====="
+            exit "$status"
+          fi
