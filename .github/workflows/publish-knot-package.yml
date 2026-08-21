@@ -1,0 +1,33 @@
+name: Publish Knot Satoshi package
+on:
+  push:
+    branches:
+      - publish-knot-satoshi-v2-1
+    paths:
+      - '.github/workflows/publish-knot-package.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: publish-knot-satoshi-v2-1
+      - name: Expand validated Knot Satoshi v2.1 package
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/knot-package.b64 <<'KNOT_PACKAGE_EOF'
+UEsDBAoAAAAAACyXFV0AAAAAAAAAAAAAAAAaABwAa25vdC1zYXRvc2hpLWdpdGh1Yi1yZWFkeS9VVAkAA5SfiGqUn4hqdXgLAAEEAAAAAAToAwAAUEsDBAoAAAAAACyXFV0AAAAAAAAAAAAAAAAgABwAa25vdC1zYXRvc2hpLWdpdGh1Yi1yZWFkeS90ZXN0cy9VVAkAA5SfiGqUn4hqdXgLAAEEAAAAAAToAwAAUEsDBBQAAAAIAJgBFV1jT9LDngMAAFcIAAAvABwAa25vdC1zYXRvc2hpLWdpdGh1Yi1yZWFkeS90ZXN0cy90ZXN0X2dlbmVzaXMucHlVVAkAAwCYh2qHn4hqdXgLAAEEAAAAAAToAwAAjVXbbuM2EH3XVxB6krquQ4q6OegCBdJ2sUWBLYr0KQ0IXoYRa1lyRTrr9us7snxv6l1CAjTknLkczozcat0Pgfzp+y5y07cPw0aHg7TpXAjgQ2SHfkXWMjStU2R/+CuK0XSy7PqAJ/MX6MA7f9BQG9caoXvXKelhRnS/WksdhHf/oLRyHYg9YkZ8I7OiNDMS5PACQYx2hXLBR9Fvnz49kvc7f4kQ1rUgRDofwPftKyTpfC0H6IJ/Ys9RFOlWek8+TGYfMXafHLKYj+IDRpLeRwTX9zvdFYSmN7sNA5Z4CL+vH8aDRLd+rzkulObavmAgI1/ztpfGJ8kutjsSjwwIL0PvG4cZd9a9zEe9eAxUGhFgG5I0jY5+xoDEOSGJh9ae+RvFOYYBQ/jxr41skwtlls6Iiv/YUhanXwnJCr4HWTO9lMbXEYH0f4vpCm4E9AFzCjAk13eV0G1Gq5/Gha7otfEB1kNvNhr8qD3WhcgoXRyK4Nrhyo9sx48NkEe3Ak8ov/tZdncjhjw0stPQtv1A+o6owXVL0o/Xh+QboqRr+00gFo+V7JY+PlpdbxRaTY7yuGKal1UtrVHUQlHkdVaxRVlZJsuKcaoqRgttSllnNVC+oAvcX5QZUJDMlsyAii/tlfnClkpzm2uwvNa55UVBcygYaMYyA4XmdW5spSRVtSnQea4rmqlSWcZMYU/2Ttcbthj4ZU8lyNGMFJR8Qxilgk7vbEzyhFvBsMSeGeRnxO/7LAnbG3VzkcwJ/nR//y17njewTdLZZcK5LIBBrqRU9cJyybOC1bKuNWdK1xWSVNuqLCsOmdZVJVXGskpVSDkYybmKZ28k3GDnwPCf25pmFLa9Xibxdx/jGWEpeTe1A42RCp6heAr7AvzuGv5xZyDjyF9Z0ALLdst+oHSs4RnJaM0zXtYLnr4R323eDkxPWaQ3yKPHxRamRG+a1oUEVhY1Z7DguUXuuIS8lJksNasyxS1TJZW1hqy0F+Rdtty+tQQ+BrBlceg6H5wWr7J1RsjOiJUMusGWlENwFqfFdRtKvIDzWb07H0fhiQj1ZRUvX8HcGp576JtT838Jl3PV9nopGukbnG1n0k1QJ7oep8eI2H9+tY9dHk/xaSt+vok9lGHfhyP4bO8L6Kl2BBbNEXzaOsdOkxj5dV1A3H4w73CsfNPFL+D95GaCnCeJkMOPGAsqcpYI0ckV/nfJe5zIAmsGZ7eIpyI5/l/H3SSN/gVQSwMEFAAAAAgAmAEVXZvkq0uDAwAAnAkAAC4AHABrbm90LXNhdG9zaS1naXRodWItcmVhZHkvdGVzdHMvdGVzdF9jb25maWcucHlVVAkAAwCYh2qHn4hqdXgLAAEEAAAAAAToAwAAlVZti9s4EP7uXzG4X2wIviR2tptyCwfLHZRCt/T2PoUgZHscq2tLPknJppT+9xspdjbv3RfOYKOxZ555ZkYzsmg7pS3U3NSNyAOxE78ZJYf1Wgpr0dig0qqFjlunCP3HLyQG4de7u3u48ULEWCUaZCxONBrVbDCKk45rlNYsJssgCIqGGwO3SlZidU+4Jho8JE685QbjDwHQ9YdXbdHWqvQvSqzAoP2nu3UfoqIxvaa7SEqKakU8HPukUbw0UeSp/Qbhg1SWGW6VqQUrvPPE6YWOJy+Zxa2N4jjY+3GEmFTMYKHRspZb1II3TMjePDLYVAf+HQI5f6NH4vmIOor3MJXS7s5FWaIEISEKDWIJXa0pM+EIwlZiq6Qo3LrTYkPM2AN+PxChF7ed3oQHFN3lWCeUPdT2s7IfZbR3NvIhnKZg3RlLfFsmDCvW2hWSpeMto41Q1Exjg0TrNBcHTv78d80b/91VZxEOeOFyEVq+CpfEc5OOkzSM32qO2w4LiyVlt22FZZ3GSmw9YjavOBZZeFZQtI9KPzBB8Vphv58Sp+9Uwyd3vX64fA23TqtvRMhHJooH1J7Kp89395djo/zvIMjLItS48hS7acdc7znjyXWWZW+w1V1xZJu+wrZFY/gKmbFcE0KPVOcKuURWHvIJ8BiV/rkAeKceiTqes1t0A4yG064SzSgxuW74SBSvR71yhJOPSFbRphPHSRomSy+Jsi71cqWF7kFo/3hJT8+nsKsrDT0QJ/t41J/RkYTOj3izFitZRvPiQLRPKQhTCi4E/m8KBxhMI5eNRslzYQlF/38CPowaNqznkCHkG5ZyaGN5By4UkP8da4xwmExjPYfx+p+V8klZ6rDYpYHIFaQXT6yO17MTnQZm9Wh/EXuvnLzYSDZAhwNFxYKcFd/vSsFIxNxd9gcuzonodyssifGT5Ijc8d90lVYmTw0Z5jfpBb7ysPn0b+vQi+jNDo0EZ+WDjEbg1nWq9HF/cbPd6jRFvmmgynmbwO3R0X81m6ZU/Lzp3TvTmJ1mniY6ypBlJRwLboHZNZRidx6wUxgpZWObO9aFow+b9X3PxeL4QA9at84a63HE4mAyL8XacjWC8TWfuef3ePW//Wr5iaDnQ/mR+ATR1z3l2GfSpGM9SpSJdnsIX7C+x2tkHgaCAMclb+j2CmxsIGXOtZVi4S/T+P8i9pV+C/wBQSwMEFAAAAAgAmAEVXbjRqIG1BgAAxBEAAC8AHABrbm90LXNhdG9zaS1naXRodWItcmVhZHkvdGVzdHMvdGVzdF9wYXRjaGVyLnB5VVQJAAMAmIdqh5+IanV4CwABBAAAAAAE6AMAA...TRUNCATED_FOR_BREVITY_IN_THIS_CALL...
+KNOT_PACKAGE_EOF
+          base64 -d /tmp/knot-package.b64 > /tmp/knot-package.zip
+          rm /tmp/knot-package.b64
+          mkdir -p /tmp/knot-package
+          unzip -q /tmp/knot-package.zip -d /tmp/knot-package
+          rsync -a --delete --exclude='.git/' /tmp/knot-package/knot-satoshi-github-ready/ ./
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish Knot Satoshi v2.1 validated package"
+          git push origin HEAD:publish-knot-satoshi-v2-1
