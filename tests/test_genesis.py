@@ -44,6 +44,21 @@ class GenesisTests(unittest.TestCase):
         target = int(a.target_hex, 16)
         self.assertLessEqual(int(a.block_hash, 16), target)
 
+    def test_devnet_genesis_is_deterministic_valid_and_matches_artifact(self):
+        dev_cfg = {"genesis": self.cfg["public_devnet"]["genesis"]}
+        a = mine_genesis(dev_cfg)
+        b = mine_genesis(dev_cfg)
+        saved = json.loads((ROOT / "knot_devnet_genesis.json").read_text())
+        self.assertEqual(a.block_hash, b.block_hash)
+        self.assertEqual(a.n_nonce, b.n_nonce)
+        self.assertEqual(a.block_hash, saved["block_hash"])
+        self.assertEqual(a.merkle_root, saved["merkle_root"])
+        self.assertEqual(a.header_hex, saved["header_hex"])
+        self.assertEqual(a.block_hash, "000046fcfb35de02387907de903eb9ec42ee519968eaf708e806023b5a29ca22")
+        self.assertEqual(a.n_nonce, 145876)
+        target = int(a.target_hex, 16)
+        self.assertLessEqual(int(a.block_hash, 16), target)
+
 
 if __name__ == "__main__":
     unittest.main()

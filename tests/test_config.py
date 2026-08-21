@@ -57,6 +57,40 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(len(net["ext_public_key_regtest"]), 4)
         self.assertEqual(len(net["ext_secret_key_regtest"]), 4)
 
+    def test_public_devnet_has_dedicated_identity(self):
+        dev = self.cfg["public_devnet"]
+        self.assertEqual(dev["chain_selector"], "knottest")
+        self.assertEqual(dev["data_dir"], "knottest")
+        self.assertEqual(dev["bech32_hrp"], "tknot")
+        expected_magic = hashlib.sha256(b"Knot Satoshi public testnet v1").digest()[:4].hex(" ")
+        self.assertEqual(dev["message_start_hex"], expected_magic)
+        self.assertNotEqual(dev["message_start_hex"], self.cfg["network"]["message_start_regtest_hex"])
+        self.assertNotEqual(dev["default_p2p_port"], self.cfg["network"]["regtest_p2p_port"])
+        self.assertNotEqual(dev["default_rpc_port"], self.cfg["network"]["regtest_rpc_port"])
+        self.assertEqual(dev["dns_seeds"], [])
+        self.assertEqual(dev["fixed_seeds"], [])
+
+    def test_public_devnet_ports_and_prefixes_are_unique(self):
+        dev = self.cfg["public_devnet"]
+        ports = [
+            dev["default_p2p_port"],
+            dev["default_rpc_port"],
+            dev["local_node2_p2p_port"],
+            dev["local_node2_rpc_port"],
+        ]
+        self.assertEqual(len(ports), len(set(ports)))
+        self.assertTrue(all(1024 < p < 65536 for p in ports))
+        self.assertNotEqual(dev["ext_public_key"], [0x04, 0x35, 0x87, 0xCF])
+        self.assertNotEqual(dev["ext_secret_key"], [0x04, 0x35, 0x83, 0x94])
+        self.assertEqual(len(dev["ext_public_key"]), 4)
+        self.assertEqual(len(dev["ext_secret_key"]), 4)
+
+    def test_public_devnet_is_explicitly_resettable_not_mainnet(self):
+        dev = self.cfg["public_devnet"]
+        self.assertEqual(dev["stage"], "resettable-public-devnet-candidate")
+        self.assertTrue(dev["pow_no_retargeting"])
+        self.assertTrue(dev["pow_allow_min_difficulty_blocks"])
+
 
 if __name__ == "__main__":
     unittest.main()

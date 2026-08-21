@@ -5,7 +5,7 @@
     "ticker": "KNOT",
     "daemon_alias": "knotsatoshid",
     "cli_alias": "knotsatoshi-cli",
-    "version": "2.1.0",
+    "version": "3.0.0-alpha.1",
     "client_name": "Knot Satoshi Core"
   },
   "upstream": {
@@ -54,5 +54,50 @@
     "node2_p2p_port": 49544,
     "node2_rpc_port": 49543,
     "wallet_name": "knot-treasury-lab"
+  },
+  "public_devnet": {
+    "chain_selector": "knottest",
+    "data_dir": "knottest",
+    "stage": "resettable-public-devnet-candidate",
+    "default_p2p_port": 59444,
+    "default_rpc_port": 59443,
+    "local_node2_p2p_port": 59544,
+    "local_node2_rpc_port": 59543,
+    "message_start_hex": "83 d6 3c 85",
+    "message_start_derivation": "first 4 bytes of SHA256(\"Knot Satoshi public testnet v1\")",
+    "bech32_hrp": "tknot",
+    "pubkey_address": 76,
+    "script_address": 26,
+    "secret_key": 204,
+    "ext_public_key": [
+      207,
+      79,
+      20,
+      66
+    ],
+    "ext_secret_key": [
+      182,
+      84,
+      20,
+      237
+    ],
+    "subsidy_halving_interval": 210000,
+    "pow_limit_hex": "0000ffff00000000000000000000000000000000000000000000000000000000",
+    "pow_target_timespan_seconds": 86400,
+    "pow_target_spacing_seconds": 600,
+    "pow_allow_min_difficulty_blocks": true,
+    "pow_enforce_bip94": true,
+    "pow_no_retargeting": true,
+    "dns_seeds": [],
+    "fixed_seeds": [],
+    "genesis": {
+      "timestamp_message": "Knot Satoshi public testnet genesis 21/Aug/2026",
+      "n_time": 1787346900,
+      "n_bits": "1f00ffff",
+      "n_nonce_start": 145876,
+      "n_version": 1,
+      "reward_sats": 5000000000,
+      "output_pubkey_hex": "000000000000000000000000000000000000000000000000000000000000000000"
+    }
   }
 }
