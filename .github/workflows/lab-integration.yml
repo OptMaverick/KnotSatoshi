@@ -38,7 +38,7 @@ jobs:
           ./scripts/lab_e2e.sh build/knot-satoshi-core
           status=$?
           if [ "$status" -ne 0 ]; then
-            echo "===== Knot lab diagnostics ====="
+            echo "===== Knot private-lab diagnostics ====="
             for log in .knot-lab/node1/regtest/debug.log .knot-lab/node2/regtest/debug.log .knot-lab/node1/debug.log .knot-lab/node2/debug.log; do
               if [ -f "$log" ]; then
                 echo "----- $log -----"
@@ -46,5 +46,22 @@ jobs:
               fi
             done
             echo "===== End diagnostics ====="
+            exit "$status"
+          fi
+      - name: Dedicated knottest two-node block-propagation smoke
+        shell: bash
+        run: |
+          set +e
+          bash ./scripts/knottest_smoke.sh build/knot-satoshi-core
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            echo "===== Knot devnet diagnostics ====="
+            for log in .knot-devnet/node1/knottest/debug.log .knot-devnet/node2/knottest/debug.log .knot-devnet/node1/debug.log .knot-devnet/node2/debug.log; do
+              if [ -f "$log" ]; then
+                echo "----- $log -----"
+                tail -n 300 "$log"
+              fi
+            done
+            echo "===== End devnet diagnostics ====="
             exit "$status"
           fi
