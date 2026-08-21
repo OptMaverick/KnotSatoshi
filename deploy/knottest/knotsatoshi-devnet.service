@@ -1,0 +1,37 @@
+# Knot Satoshi resettable public-devnet systemd template.
+#
+# Before enabling:
+#   sudo useradd --system --create-home --shell /usr/sbin/nologin knot
+#   sudo mkdir -p /opt/KnotSatoshi /var/lib/knotsatoshi
+#   sudo chown -R knot:knot /opt/KnotSatoshi /var/lib/knotsatoshi
+#
+# Install/build the repository under /opt/KnotSatoshi as user `knot`, then create:
+#   /var/lib/knotsatoshi/bitcoin.conf
+# with chain=knottest and RPC bound only to 127.0.0.1.
+#
+# The service exposes no RPC port itself. Host/cloud firewalls should permit
+# 59444/tcp P2P and must not expose 59443/tcp RPC.
+
+[Unit]
+Description=Knot Satoshi resettable public devnet node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=knot
+Group=knot
+WorkingDirectory=/opt/KnotSatoshi
+ExecStart=/opt/KnotSatoshi/build/knot-satoshi-core/build/bin/bitcoind -datadir=/var/lib/knotsatoshi -printtoconsole
+ExecStop=/opt/KnotSatoshi/build/knot-satoshi-core/build/bin/bitcoin-cli -datadir=/var/lib/knotsatoshi stop
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=120
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/knotsatoshi
+
+[Install]
+WantedBy=multi-user.target
