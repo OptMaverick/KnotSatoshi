@@ -2,7 +2,7 @@
   "project": "Knot Satoshi",
   "core_version": "2.1.0",
   "packaging_profile": "github-first-jupiter-prelaunch",
-  "status": "READY_FOR_GITHUB_PUBLICATION",
+  "status": "GITHUB_VALIDATED_PRIVATE_CHAIN",
   "local_checks": {
     "unit_tests": "PASS",
     "tests_passed": 13,
@@ -10,7 +10,18 @@
     "genesis_reproduction": "PASS",
     "shell_syntax_tests": "PASS"
   },
-  "connected_compile_e2e": "PENDING_GITHUB_ACTIONS",
+  "github_actions": {
+    "bootstrap_ci": {
+      "status": "PASS",
+      "run_id": 32525218175
+    },
+    "full_compile_e2e": {
+      "status": "PASS",
+      "run_id": 32525218196
+    }
+  },
+  "validated_pr_head": "afcfc623a2c93d1c973cf1876c3086fc3d0d11fe",
+  "validated_main_merge": "d191c46651ec47c27826f4eb3312b5e68c14d068",
   "jupiter_launch": "PAUSED",
   "private_keys_embedded": false,
   "mainnet_ready": false
