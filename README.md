@@ -1,60 +1,65 @@
-# Knot Satoshi v2.1
+# Knot Satoshi v3.0-alpha.1
 
 [![Knot bootstrap CI](https://github.com/OptMaverick/KnotSatoshi/actions/workflows/ci.yml/badge.svg)](https://github.com/OptMaverick/KnotSatoshi/actions/workflows/ci.yml)
 [![Knot full lab integration](https://github.com/OptMaverick/KnotSatoshi/actions/workflows/lab-integration.yml/badge.svg)](https://github.com/OptMaverick/KnotSatoshi/actions/workflows/lab-integration.yml)
 
-Knot Satoshi is a **regtest-first Bitcoin-derived chain bootstrap**. It proves the engineering path from a pinned Bitcoin Core release to a distinct Knot private chain with two validating nodes, local wallets, mining, transfers and restart persistence — **without putting private keys in GitHub**.
+Knot Satoshi is a **Bitcoin Core v30.3-derived chain engineering project** with two validated environments:
 
-> **Validated:** on 2026-08-21, both GitHub Actions gates passed for PR #2. The full lab runner cloned the pinned Bitcoin Core source, compiled the node and CLI, launched two nodes, mined private-chain blocks, transferred funds between wallets, restarted both nodes and verified persisted chain state. See [`docs/VALIDATION.md`](docs/VALIDATION.md).
+1. a reproducible private `regtest` lab for wallet/mining/transfer/restart testing; and
+2. a dedicated, resettable `-chain=knottest` development network with its own genesis, P2P identity, ports and address namespaces.
 
-## What this is — and is not
+> **Phase 3A validated:** a fresh GitHub-hosted Ubuntu runner prepared the pinned Bitcoin Core v30.3 source, applied the Knot patches, compiled the node/CLI, passed the original two-node private-chain E2E proof, then launched two dedicated `knottest` nodes, connected them, generated a `tknot` address, mined a devnet block and verified block propagation.
 
-**Knot Satoshi v2.1 is:**
+## Current boundary
 
-- a reproducible private-chain validation lab;
-- a narrowly patched Bitcoin Core `v30.3` bootstrap;
-- a two-node integration harness with deterministic chain identity;
-- a basis for a future dedicated Knot public testnet.
+`knottest` is an **internet-capable development network candidate**, not a durable public testnet or mainnet. It is intentionally resettable, currently has no DNS/fixed bootstrap seeds, and uses an easy no-retarget PoW policy for engineering validation. No production-value or profit claim is made.
 
-**Knot Satoshi v2.1 is not:**
+A node does not create monetary profit merely by running. GitHub contains no seed phrase, private key, WIF, xprv or wallet database.
 
-- a public mainnet;
-- an exchange-listed asset;
-- a claim that running a node creates monetary profit;
-- interchangeable with any future Solana/Jupiter token unless a bridge or redemption mechanism is explicitly designed and audited.
+## Dedicated Knot devnet identity
 
-## Current upstream
+- Selector: `-chain=knottest`
+- Genesis: `000046fcfb35de02387907de903eb9ec42ee519968eaf708e806023b5a29ca22`
+- P2P magic: `83 d6 3c 85` — first four bytes of SHA256(`Knot Satoshi public testnet v1`)
+- Default P2P/RPC: `59444` / `59443`
+- Bech32 HRP: `tknot`
+- Dedicated Base58 and extended-key namespaces
+- DNS seeds: none yet
+- Fixed seeds: none yet
+- AssumeUTXO: empty
+- minimum chainwork: empty
+- defaultAssumeValid: empty
 
-- Bitcoin Core: `v30.3`
-- Expected release commit prefix: `49faec4`
-- Strategy: stay on the current 30.x maintenance branch for this validation milestone rather than combine a major-version migration with the chain fork.
+The deterministic artifact is stored in [`knot_devnet_genesis.json`](knot_devnet_genesis.json).
 
-The bootstrap fails closed if the pinned tag/commit or expected source layout does not match.
+## Existing private-lab identity
 
-## Knot private-chain identity
+The original v2.1 engineering lab remains available and separately identified:
 
 - Genesis: `5b97f9c441bfa67d531609c66718af24421c05f816a2bd618ba5100adf6c56b6`
-- Merkle root: `fe62077abe5e91309fde18160a5771474fba83da054cb4bbec1d8b80549c1229`
-- Genesis message: `Knot Satoshi genesis: not your key, not your knot.`
-- P2P magic: `97 ff d3 d1` (first four bytes of SHA256(`Knot Satoshi regtest v5`))
+- P2P magic: `97 ff d3 d1`
 - Node 1 P2P/RPC: `49444` / `49443`
 - Node 2 P2P/RPC: `49544` / `49543`
 - Bech32 HRP: `rknot`
-- Distinct Base58 and extended-key version bytes
-- Bitcoin-regtest AssumeUTXO commitments removed because they are invalid after changing genesis
 
-## Five-minute developer path
+## Upstream
 
-### 1. Clone
+- Bitcoin Core: `v30.3`
+- Expected release commit prefix: `49faec4`
+- Bootstrap strategy: verify the pinned upstream checkout, reject dirty/unexpected trees, then apply narrowly targeted patches.
+
+The bootstrap deliberately does **not** mass-replace `Bitcoin` strings or globally rename upstream symbols.
+
+## Developer quickstart
+
+### Clone
 
 ```bash
 git clone https://github.com/OptMaverick/KnotSatoshi.git
 cd KnotSatoshi
 ```
 
-### 2. Install Debian/Ubuntu dependencies
-
-These are the same build dependencies used by the passing GitHub Actions integration runner:
+### Debian/Ubuntu dependencies
 
 ```bash
 sudo apt-get update
@@ -62,22 +67,24 @@ sudo apt-get install -y \
   build-essential \
   cmake \
   python3 \
+  git \
   libboost-dev \
   libevent-dev \
   libsqlite3-dev \
   pkgconf
 ```
 
-### 3. Run the fast checks
+### Fast validation
 
 ```bash
 make doctor
 make test
 python3 scripts/repo_audit.py
 python3 knot_satoshi.py genesis
+python3 knot_satoshi.py devnet-genesis
 ```
 
-### 4. Prepare and build the pinned Bitcoin Core tree
+### Prepare and compile
 
 ```bash
 make prepare
@@ -85,78 +92,59 @@ make verify
 make build
 ```
 
-Or run the complete local proof:
+`make prepare` fetches the pinned upstream source and applies/verifies both the private-regtest and dedicated `knottest` patch sets.
+
+### Re-run the dedicated devnet smoke
 
 ```bash
-./scripts/prepare_build_e2e.sh
+bash ./scripts/knottest_smoke.sh build/knot-satoshi-core
 ```
 
-Internet access is required for the pinned upstream clone.
+That smoke test launches two local `knottest` nodes, checks the exact genesis on both, establishes P2P connectivity, creates a `tknot` address, mines a block and verifies that the second node receives it.
 
-### 5. Exercise the two-node lab
-
-```bash
-make lab
-./scripts/lab_transfer.sh 1 build/knot-satoshi-core
-./scripts/lab_verify.sh build/knot-satoshi-core
-make stop
-```
-
-For a destructive clean end-to-end proof:
+### Re-run the original private E2E lab
 
 ```bash
 make e2e
 ```
 
-The E2E gate resets the lab datadirs, launches two nodes, validates the exact Knot genesis on both, creates the local treasury wallet, mines the initial private blocks, transfers 1 KNOT-lab to a wallet on node 2, verifies confirmation, restarts the nodes and verifies that chain height persists instead of being silently reminted.
+The private lab covers wallet creation, mining, cross-node transfer and restart persistence.
 
-## What v2.1 patches
+## First real public node
 
-Only narrowly scoped upstream areas are changed:
+The software side of Phase 3A is complete; the remaining step is infrastructure. A public VPS can become **Node Alpha** by exposing only the Knot P2P port (`59444/tcp`) while keeping RPC (`59443/tcp`) bound to loopback/private access.
 
-1. `src/kernel/chainparams.cpp`
-   - private-chain message magic
-   - P2P port
-   - explicit lab subsidy/PoW knobs
-   - Knot genesis
-   - empty AssumeUTXO table
-   - Base58, extended-key and Bech32 namespaces
-2. `src/chainparamsbase.cpp`
-   - RPC default port
-3. `CMakeLists.txt`
-   - minimal `CLIENT_NAME` / description branding
+See [`docs/PUBLIC_DEVNET_DEPLOY.md`](docs/PUBLIC_DEVNET_DEPLOY.md) for the exact Ubuntu deployment and firewall runbook.
 
-The bootstrap deliberately does **not** globally replace `Bitcoin` strings or mass-rename upstream symbols.
+Because there are deliberately no DNS seeds yet, a later Node Beta initially connects explicitly to:
+
+```text
+<ALPHA_PUBLIC_IP>:59444
+```
+
+DNS bootstrap should be added only after stable independently hosted peers are proven.
 
 ## GitHub CI
 
-- `.github/workflows/ci.yml` runs the Python/bootstrap/genesis/unit and repository-audit checks.
-- `.github/workflows/lab-integration.yml` installs the build dependencies, verifies the pinned upstream source, compiles the node and CLI, and runs the two-node wallet/mining/transfer/restart proof.
-- Validation evidence for the v2.1 publication gate is recorded in [`docs/VALIDATION.md`](docs/VALIDATION.md).
+- `.github/workflows/ci.yml` runs Python/bootstrap/genesis/unit and repository-secret-audit checks.
+- `.github/workflows/lab-integration.yml` verifies pinned upstream source, compiles Bitcoin Core v30.3 with the Knot patches, runs the original private two-node E2E proof, and runs the dedicated `knottest` two-node block-propagation smoke.
 
-## Wallet rule
+## Security and economic boundary
 
-GitHub receives **no seed phrase, private key, WIF, xprv or wallet database**. Wallets are created locally inside node datadirs. The included secret audit scans the repository for common private-key encodings.
+Before any durable public testnet or value-bearing network, the project still requires broader upstream-suite triage, reorg/mempool/reindex coverage, final difficulty/subsidy/activation policy, reproducible signed releases, fuzzing/static analysis and independent external review.
 
-## Current boundary
-
-The connected GitHub compile/two-node E2E gate has now passed. v2.1 remains a **private-chain validation candidate**, not a public mainnet launcher.
-
-The next engineering gates are full upstream suite triage, Knot-specific reorg/mempool/propagation cases, a dedicated public chain selector, public-testnet consensus policy, reproducible signed releases and external security review.
+Any future treasury/founder rule must be explicit public consensus/economic policy. No automatic founder reward is embedded in the current bootstrap.
 
 Start with:
 
-- [`docs/VALIDATION.md`](docs/VALIDATION.md) — what actually passed on GitHub
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — system shape
+- [`docs/PUBLIC_DEVNET_DEPLOY.md`](docs/PUBLIC_DEVNET_DEPLOY.md) — first internet node runbook
+- [`docs/VALIDATION.md`](docs/VALIDATION.md) — v2.1 validation record
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — architecture
 - [`docs/TEST_MATRIX.md`](docs/TEST_MATRIX.md) — verified and pending gates
 - [`docs/AUDIT.md`](docs/AUDIT.md) — security/public-value checklist
-- [`docs/ROADMAP.md`](docs/ROADMAP.md) — path from private lab to public testnet
-- [`RELEASE_NOTES_v2.1.md`](RELEASE_NOTES_v2.1.md) — current release notes
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) — next milestones
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — contributor guardrails
 
-## GitHub-first publication state
+## Jupiter/Solana boundary
 
-This repository is the canonical public engineering reference for Knot Satoshi.
-
-The current Jupiter/Solana launch state remains **paused**. A future Solana SPL token named KNOT would live on a different network from this Bitcoin-derived private-chain lab; no bridge, redemption or interchangeability exists unless it is explicitly implemented and audited. The handoff template is in `jupiter/project-handoff.json` and the boundary is documented in [`docs/JUPITER_HANDOFF.md`](docs/JUPITER_HANDOFF.md).
-
-After a Jupiter launch, the official Solana mint address should be published here and in the handoff file so the canonical repository identifies the authentic mint.
+The Jupiter/Solana launch remains **paused**. A future Solana SPL token named KNOT would live on a different network from this Bitcoin-derived chain; no bridge, redemption or interchangeability exists unless explicitly implemented and audited. See [`docs/JUPITER_HANDOFF.md`](docs/JUPITER_HANDOFF.md).
