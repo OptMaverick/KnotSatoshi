@@ -1,6 +1,6 @@
 # Roadmap
 
-## v2.1 — current package
+## v2.1 — validated private-chain package
 
 - [x] Pin current Bitcoin Core 30.x maintenance release (`v30.3`).
 - [x] Verify expected upstream tag and commit prefix before patching.
@@ -12,9 +12,12 @@
 - [x] Add two-node wallet/mining/transfer/restart E2E harness.
 - [x] Add static post-patch verifier and repository secret audit.
 - [x] Add GitHub Actions full compile/E2E workflow.
-- [ ] Execute the full v30.3 compile/E2E workflow on a connected Linux/GitHub runner and archive the result.
+- [x] Execute the full v30.3 compile/E2E workflow on GitHub Actions and record the passing result.
 - [ ] Triage full upstream unit/functional test deviations caused by the intentional new genesis/address namespaces.
-- [ ] Add explicit reorg and mempool propagation functional cases.
+- [ ] Add explicit reorg, mempool and block-propagation functional cases.
+- [ ] Add reproducible release-build procedure and signed artifacts.
+
+Validation evidence: [`VALIDATION.md`](VALIDATION.md).
 
 ## v3 — public testnet candidate
 

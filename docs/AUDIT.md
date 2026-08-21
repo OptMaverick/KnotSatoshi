@@ -12,6 +12,10 @@
 - [x] No wallet secret required by bootstrap.
 - [x] Secret-pattern repository audit added.
 - [x] Two-node compile/E2E GitHub workflow added.
+- [x] Pinned Bitcoin Core `v30.3` compiled successfully on a fresh GitHub-hosted Ubuntu runner.
+- [x] Two-node wallet/mining/transfer/restart integration proof passed on GitHub Actions.
+
+Validation evidence: [`VALIDATION.md`](VALIDATION.md).
 
 ## Required before public testnet/mainnet value
 
