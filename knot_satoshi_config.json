@@ -51,8 +51,8 @@
   "lab": {
     "node1_p2p_port": 49444,
     "node1_rpc_port": 49443,
-    "node2_p2p_port": 49445,
-    "node2_rpc_port": 49446,
+    "node2_p2p_port": 49544,
+    "node2_rpc_port": 49543,
     "wallet_name": "knot-treasury-lab"
   }
 }
