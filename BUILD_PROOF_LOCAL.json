@@ -1,0 +1,33 @@
+{
+  "project": "Knot Satoshi",
+  "version": "2.1.0",
+  "generated_at_utc": "2026-08-21T00:15:00+00:00",
+  "upstream": {
+    "tag": "v30.3",
+    "expected_commit_prefix": "49faec4",
+    "public_release_verified": true
+  },
+  "local_validation": {
+    "python_tests_passed": 13,
+    "bitcoin_2009_genesis_regression": "PASS",
+    "knot_genesis_determinism": "PASS",
+    "targeted_patcher_fixture": "PASS",
+    "fail_closed_patcher": "PASS",
+    "shell_syntax": "PASS",
+    "secret_pattern_audit": "PASS",
+    "git_whitespace_check": "PASS"
+  },
+  "knot_private_chain": {
+    "genesis": "5b97f9c441bfa67d531609c66718af24421c05f816a2bd618ba5100adf6c56b6",
+    "merkle_root": "fe62077abe5e91309fde18160a5771474fba83da054cb4bbec1d8b80549c1229",
+    "p2p_magic": "97 ff d3 d1",
+    "bech32_hrp": "rknot"
+  },
+  "real_upstream_compile_e2e": {
+    "status": "PENDING_CONNECTED_RUNNER",
+    "reason": "This execution container cannot resolve github.com for git clone.",
+    "workflow": ".github/workflows/lab-integration.yml"
+  },
+  "mainnet_ready": false,
+  "private_keys_embedded": false
+}

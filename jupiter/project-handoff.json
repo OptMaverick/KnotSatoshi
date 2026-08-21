@@ -1,0 +1,25 @@
+{
+  "project": "Knot Satoshi",
+  "symbol": "KNOT",
+  "network": "Solana",
+  "launch_platform": "Jupiter Studio",
+  "status": "PAUSED_PENDING_GITHUB_PUBLICATION",
+  "canonical_repository_url": null,
+  "mint_address": null,
+  "launch_url": null,
+  "website_url": null,
+  "creator_wallet_public_address": null,
+  "tokenomics": {
+    "supply": null,
+    "initial_market_cap_usdc": null,
+    "graduation_market_cap_usdc": null,
+    "transaction_fee_percent": null,
+    "anti_sniping": null,
+    "supply_vested_percent": null,
+    "vesting_duration": null,
+    "vesting_frequency": null,
+    "cliff": null
+  },
+  "relationship_to_knot_private_chain": "No bridge, redemption, backing, or interchangeability is implemented or implied by this repository.",
+  "secrets_policy": "Public addresses may be recorded after creation. Seed phrases, private keys, keypair files, recovery material, and live API secrets must never be committed."
+}
