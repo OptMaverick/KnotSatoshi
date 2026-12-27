@@ -10,6 +10,10 @@ Knot Satoshi is a **Bitcoin Core v30.3-derived chain engineering project** with 
 
 > **Phase 3A validated:** a fresh GitHub-hosted Ubuntu runner prepared the pinned Bitcoin Core v30.3 source, applied the Knot patches, compiled the node/CLI, passed the original two-node private-chain E2E proof, then launched two dedicated `knottest` nodes, connected them, generated a `tknot` address, mined a devnet block and verified block propagation.
 
+## Start here · No coding required
+
+[Who gets paid when an AI buys a service?](docs/AI_PAYMENTS.md) Follow a sample purchase, try a spending limit on paper and see how we could test it in the private lab.
+
 ## Current boundary
 
 `knottest` is an **internet-capable development network candidate**, not a durable public testnet or mainnet. It is intentionally resettable, currently has no DNS/fixed bootstrap seeds, and uses an easy no-retarget PoW policy for engineering validation. No production-value or profit claim is made.
