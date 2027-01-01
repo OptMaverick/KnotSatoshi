@@ -7,6 +7,7 @@ on:
       - 'knot_satoshi_config.json'
       - 'knotlib/**'
       - 'scripts/**'
+      - 'deploy/**'
       - '.github/workflows/lab-integration.yml'
 permissions:
   contents: read
