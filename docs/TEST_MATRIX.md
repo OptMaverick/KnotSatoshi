@@ -11,7 +11,7 @@
 | Dedicated `knottest` identity/magic/ports/key-prefix checks | PASS | `tests/test_config.py` |
 | Dedicated chain-selector fail-closed patcher | PASS | `tests/test_devnet_patcher.py` |
 | Dedicated `knottest` static patched-tree audit | PASS | `verify_knottest_tree()` |
-| Shell syntax | PASS | `tests/test_scripts.py` |
+| Shell syntax under `scripts/` and `deploy/` | PASS | `tests/test_scripts.py` |
 | Repository secret-pattern audit | PASS | `scripts/repo_audit.py` |
 | Exact upstream v30.3 tag/commit verification | PASS in integration gate | `knotlib/upstream.py` |
 | Real v30.3 compile with private + devnet patches | **PASS on GitHub Actions** | `.github/workflows/lab-integration.yml` |
@@ -32,3 +32,5 @@
 | External security review | not yet | audit checklist |
 
 The original v2.1 GitHub validation record is in [`VALIDATION.md`](VALIDATION.md). Phase 3A added the dedicated `knottest` compile and two-node block-propagation gate to the same full integration workflow before the Phase 3A code was merged.
+
+Pull requests touching `deploy/` trigger full lab integration. The shell syntax test checks `.sh` files recursively with `bash -n`, without running them. Neither check replaces live-host deployment validation.
